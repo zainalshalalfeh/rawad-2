@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>حصالتي الذكية | دينار أردني</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+<div class="app-container">
+    <div class="piggy-main">
+        <div class="piggy-header">
+            <div class="logo-area">
+                <i class="fa-solid fa-piggy-bank"></i>
+                <h1>حصالتي الذكية</h1>
+            </div>
+            <button class="chat-toggle-btn" id="openChatBtn">
+                <i class="fa-regular fa-comment-dots"></i>
+            </button>
+        </div>
+
+        <div class="balance-card">
+            <div class="balance-label">مدخراتي الحالية</div>
+            <div class="balance-amount">
+                <span>د.أ</span>
+                <span id="balanceDisplay">0.00</span>
+            </div>
+        </div>
+
+        <div class="quick-grid">
+            <button class="btn-quick" data-amount="0.25"><i class="fa-solid fa-coins"></i> 0.25</button>
+            <button class="btn-quick" data-amount="0.5"><i class="fa-solid fa-coins"></i> 0.50</button>
+            <button class="btn-quick" data-amount="1"><i class="fa-solid fa-coins"></i> 1</button>
+            <button class="btn-quick" data-amount="5"><i class="fa-solid fa-coins"></i> 5</button>
+        </div>
+
+        <div class="custom-input-group">
+            <input type="number" id="customAmount" placeholder="مبلغ بالدينار" step="0.1" value="2">
+            <button class="btn-primary" id="addCustomBtn"><i class="fa-solid fa-plus"></i> أضف</button>
+        </div>
+
+        <div class="action-buttons">
+            <button class="btn-outline" id="withdrawBtn"><i class="fa-solid fa-hand-holding-usd"></i> سحب</button>
+            <button class="btn-outline" id="resetBtn"><i class="fa-solid fa-trash-can"></i> تفريغ الكل</button>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <i class="fa-solid fa-chart-line"></i>
+                <h4>تحديات ادخارية</h4>
+                <small>تحدي 52 أسبوعاً</small>
+            </div>
+            <div class="feature-card" id="smartTip">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h4>نصيحة اليوم</h4>
+                <small>ادخري أولاً قبل الصرف</small>
+            </div>
+        </div>
+
+        <div class="progress-section">
+            <div class="goal-header">
+                <span><i class="fa-regular fa-flag-checkered"></i> هدفي: 500 دينار</span>
+                <span id="remainingText">المتبقي: 500 د.أ</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- شات بوت منبثق -->
+<div class="chatbot-overlay" id="chatbotOverlay">
+    <div class="chat-header">
+        <div class="chat-header-info">
+            <i class="fa-regular fa-message"></i>
+            <div>
+                <strong>🤖 مستشارة الادخار</strong>
+                <div style="font-size: 0.7rem;">نصائح فورية وتحفيز</div>
+            </div>
+        </div>
+        <button class="close-chat" id="closeChatBtn"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-messages" id="chatMessages">
+        <div class="message bot-message">
+            <div class="message-bubble">🌟 أهلاً بكِ! أنا رفيقة ادخارك. اسأليني: "نصيحة"، "تحدي"، "هدفي"، "رصيدي" أو أي سؤال!</div>
+        </div>
+    </div>
+    <div class="chat-input-area">
+        <input type="text" id="chatInput" placeholder="اكتبي سؤالك...">
+        <button id="sendChatBtn"><i class="fa-solid fa-paper-plane"></i></button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
